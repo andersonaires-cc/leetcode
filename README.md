@@ -19,8 +19,7 @@
 | 6  | ZigZag Conversion | [![Java](https://img.shields.io/badge/Java-007396?style=flat&logo=java&logoColor=white)](https://github.com/andersonaires-cc/leetcode/tree/main/problems/java/ZigZagConversion) | ![String](https://img.shields.io/badge/String-8E44AD?style=flat&logo=markdown&logoColor=white) ![Stack](https://img.shields.io/badge/Stack-F39C12?style=flat&logo=stackshare&logoColor=white) | Medium |
 | 7  | Reverse Integer | [![Java](https://img.shields.io/badge/Java-007396?style=flat&logo=java&logoColor=white)](https://github.com/andersonaires-cc/leetcode/tree/main/problems/java/ReverserInteger) | ![Math](https://img.shields.io/badge/Math-16A085?style=flat&logo=gnuplot&logoColor=white) ![Integer](https://img.shields.io/badge/Integer-2980B9?style=flat&logo=openjdk&logoColor=white) | Medium |
 | 8 | String to Integer (atoi) | [![Java](https://img.shields.io/badge/Java-007396?style=flat&logo=java&logoColor=white)](https://github.com/andersonaires-cc/leetcode/tree/main/problems/java/StringToIntegerAtoi) | ![String](https://img.shields.io/badge/String-8E44AD?style=flat&logo=markdown&logoColor=white) ![Queue](https://img.shields.io/badge/Queue-2ECC71?style=flat&logo=openjdk&logoColor=white)  | Medium |
-
-
+| 416 | Partition Equal Subset Sum | [![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat&logo=c%2B%2B&logoColor=white)](https://github.com/andersonaires-cc/leetcode/tree/main/problems/cpp/PartitionEqualSubsetSum) | ![Array](https://img.shields.io/badge/Array-3498DB?style=flat&logo=gnuplot&logoColor=white) ![Dynamic Programming](https://img.shields.io/badge/Dynamic%20Programming-9B59B6?style=flat&logo=databricks&logoColor=white) ![Depth First Search](https://img.shields.io/badge/Depth--First%20Search-27AE60?style=flat&logo=visualstudiocode&logoColor=white) | Medium |
 
 
 

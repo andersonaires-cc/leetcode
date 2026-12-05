@@ -2,17 +2,36 @@
 
 class Solution {
 
-public:
-    int findTargetSumWays(std::vector<int>& nums, int target) {
-        
-        int i = 0;
-        if(nums.size() == 1 && target == 1) return 1;
+private:
+    int backtrack(
+        std::vector<int>& nums,
+        int index,
+        int currentSum,
+        int target
+    ) {
 
-        for(i=0;i < nums.size() ; i++){
-            
+        if (index == nums.size()) {
+            return currentSum == target ? 1 : 0;
         }
 
-    }
-    
-};
+        int positive = backtrack(
+            nums, index + 1,
+            currentSum + nums[index], target
+        );
 
+        int negative = backtrack(
+            nums, index + 1,
+            currentSum - nums[index], target
+        );
+
+        return positive + negative;
+    }
+
+public:
+    int findTargetSumWays(
+        std::vector<int>& nums,
+        int target
+    ) {
+        return backtrack(nums, 0, 0, target);
+    }
+};

@@ -1,48 +1,49 @@
 #include <vector>
-#include <unordered_map>
-#include <string>
+#include <numeric>
+#include <cstdlib>
 
 class Solution {
 
-private:
-    std::unordered_map<std::string,int> memo;
-
-    int solve(
-        std::vector<int>& nums,
-        int index,
-        int currentSum,
-        int target
-    ) {
-
-        if (index == nums.size()) {
-            return currentSum == target ? 1 : 0;
-        }
-
-        std::string key = 
-            std::to_string(index) + "," + std::to_string(currentSum);
-        
-        if (memo.count(key)) {
-            return memo[key];
-        }
-
-        int positive = solve(
-            nums, index + 1,
-            currentSum + nums[index], target
-        );
-
-        int negative = solve(
-            nums, index + 1,
-            currentSum - nums[index], target
-        );
-
-        return memo[key] = positive + negative;
-    }
-
 public:
+
     int findTargetSumWays(
         std::vector<int>& nums,
         int target
     ) {
-        return solve(nums, 0, 0, target);
+
+        int sum = std::accumulate(
+            nums.begin(), nums.end(), 0
+        );
+
+        if (std::abs(target) > sum) {
+            return 0;
+        }
+
+        int offset = sum;
+
+        std::vector<std::vector<int>> dp(
+            nums.size() + 1,
+            std::vector<int>(2 * sum + 1, 0)
+        );
+
+        dp[0][offset] = 1;
+
+        for (int i = 0; i < nums.size(); i++) {
+
+            for (int j = 0; j <= 2 * sum; j++) {
+
+                if (dp[i][j] > 0) {
+
+                    int positive = j + nums[i];
+                    int negative = j - nums[i];
+
+                    dp[i + 1][positive] += dp[i][j];
+                    dp[i + 1][negative] += dp[i][j];
+
+                }
+            }
+        }
+
+        return dp[nums.size()][target + offset];
     }
 };
